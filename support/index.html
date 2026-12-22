@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PuzzleQ help and contact</title><meta name="description" content="Help with PuzzleQ and a way to reach the developer."><link rel="stylesheet" href="/puzzleq-site/style.css"></head><body><main><nav><a href="/puzzleq-site/"><strong>PuzzleQ</strong></a><a href="/puzzleq-site/support/">Help</a><a href="/puzzleq-site/privacy/">Privacy</a></nav>
+<h1>PuzzleQ help</h1>
+<h2>How do I play?</h2>
+<p>Tap a piece next to the empty square to slide it in. Keep going until the picture is whole. Fewer moves earn more stars.</p>
+<h2>How do I unlock more chapters?</h2>
+<p>Each chapter opens once you have collected enough stars. Chapters 1 to 10 are free; one purchase opens all 100. Restore an earlier purchase from Settings → Restore purchases.</p>
+<h2>How do medals work?</h2>
+<p>Bronze: finish all 10 pictures of a chapter. Silver: 24 of 30 stars. Gold: all 30 stars.</p>
+<h2>Do I need an account?</h2>
+<p>No. Signing in with Apple or Google is optional; it saves your progress to your account and adds you to the weekly ranking.</p>
+<h2>How do I change my ranking name or delete my account?</h2>
+<p>Settings → Account.</p>
+<h2>Someone in the ranking has an offensive name</h2>
+<p>Tap &quot;…&quot; next to the name to report or block that player.</p>
+<div class="card" id="contact"><h2 style="margin-top:0">Contact us</h2><p>Write to us and we answer by email within two working days.</p>
+<form id="f"><label for="e">Your email</label><input id="e" type="email" required maxlength="254" autocomplete="email">
+<label for="m">Message</label><textarea id="m" required minlength="5" maxlength="4000"></textarea>
+<button id="b" type="submit">Send message</button><div id="status" role="status"></div></form></div>
+<script>
+document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();const b=document.getElementById('b'),s=document.getElementById('status');b.disabled=true;s.textContent='Sending…';
+try{const r=await fetch('https://stljrnznarmzyhepcfrn.supabase.co/rest/v1/rpc/submit_support_message',{method:'POST',headers:{'apikey':'sb_publishable_BYfiF3dgpLo38kpAxo0ffw_Zu6akq4p','Content-Type':'application/json'},body:JSON.stringify({p_email:document.getElementById('e').value,p_message:document.getElementById('m').value})});
+if(!r.ok)throw new Error();s.textContent='Thanks, your message was sent. We will reply by email.';ev.target.reset();}catch(e){s.textContent='Sorry, the message could not be sent. Please check your email address and try again.';}b.disabled=false;});
+</script>
+<footer>© 2026 Magdi Wissa · PuzzleQ</footer></main></body></html>
