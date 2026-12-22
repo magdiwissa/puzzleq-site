@@ -12,13 +12,14 @@
 <p>Settings → Account.</p>
 <h2>Someone in the ranking has an offensive name</h2>
 <p>Tap &quot;…&quot; next to the name to report or block that player.</p>
-<div class="card" id="contact"><h2 style="margin-top:0">Contact us</h2><p>Write to us and we answer by email within two working days.</p>
+<div class="card" id="contact"><h2 style="margin-top:0">Contact us</h2><p>Write to us here, or in the app under Settings → Contact us. We answer by email, usually within two working days.</p>
 <form id="f"><label for="e">Your email</label><input id="e" type="email" required maxlength="254" autocomplete="email">
 <label for="m">Message</label><textarea id="m" required minlength="5" maxlength="4000"></textarea>
+<input id="w" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <button id="b" type="submit">Send message</button><div id="status" role="status"></div></form></div>
 <script>
 document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();const b=document.getElementById('b'),s=document.getElementById('status');b.disabled=true;s.textContent='Sending…';
-try{const r=await fetch('https://stljrnznarmzyhepcfrn.supabase.co/rest/v1/rpc/submit_support_message',{method:'POST',headers:{'apikey':'sb_publishable_BYfiF3dgpLo38kpAxo0ffw_Zu6akq4p','Content-Type':'application/json'},body:JSON.stringify({p_email:document.getElementById('e').value,p_message:document.getElementById('m').value})});
+try{const r=await fetch('https://stljrnznarmzyhepcfrn.supabase.co/functions/v1/contact',{method:'POST',headers:{'apikey':'sb_publishable_BYfiF3dgpLo38kpAxo0ffw_Zu6akq4p','Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('e').value,message:document.getElementById('m').value,website:document.getElementById('w').value,source:'web'})});
 if(!r.ok)throw new Error();s.textContent='Thanks, your message was sent. We will reply by email.';ev.target.reset();}catch(e){s.textContent='Sorry, the message could not be sent. Please check your email address and try again.';}b.disabled=false;});
 </script>
 <footer>© 2026 Magdi Wissa · PuzzleQ</footer></main></body></html>
